@@ -31,3 +31,12 @@ Multipass — основний варіант курсу: одна команд�
   `vda` 54K — seed-диск cloud-init (NoCloud, read-only).
 - virtio-пристрої (`lspci | grep -i virtio`): Virtio network device, Virtio SCSI, Virtio block device.
 - `systemd-detect-virt` = `qemu`: на macOS Multipass запускає QEMU поверх Hypervisor.framework, KVM тут немає.
+
+## Знімок і відкат (завдання з зірочкою)
+
+1. `multipass stop devops` → `multipass snapshot devops --name clean` → `multipass start devops`.
+2. Зламав: `rm ~/.bashrc` — файл зник.
+3. `multipass stop devops` → `multipass restore devops.clean` → `multipass start devops`.
+4. `~/.bashrc` повернувся — VM відкотилась до стану знімка.
+
+Знімок зберігається поруч із диском VM, тож це не бекап: помре диск — помре і знімок.
